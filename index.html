@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sivamani Vinukonda — Cybersecurity Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--bg2:#0d0d18;--bg3:#111120;--card:#12121e;--card2:#16162a;--border:rgba(255,255,255,0.07);--text:#e6e6f0;--muted:#6b6b8a;--accent1:#ff4d6d;--accent2:#7c3aed;--accent3:#06d6a0;--accent4:#ffd166;--grad:linear-gradient(135deg,#ff4d6d 0%,#7c3aed 100%);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;}
+#cur{position:fixed;width:10px;height:10px;background:var(--accent1);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s;mix-blend-mode:difference;}
+#cur-ring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(255,77,109,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .18s ease;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.1rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,16,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-family:'Space Mono',monospace;font-size:.75rem;letter-spacing:.3px;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--grad)!important;color:#fff!important;padding:.45rem 1.2rem;border-radius:100px;font-family:'DM Sans',sans-serif!important;font-size:.82rem!important;font-weight:600;transition:opacity .2s,transform .2s!important;}
+.nav-cta:hover{opacity:.85;transform:translateY(-1px)!important;}
+.nav-term{background:rgba(255,255,255,.05)!important;border:1px solid var(--border)!important;color:var(--muted)!important;padding:.45rem 1rem!important;border-radius:8px!important;font-family:'Space Mono',monospace!important;font-size:.73rem!important;transition:border-color .2s,color .2s!important;}
+.nav-term:hover{border-color:var(--accent3)!important;color:var(--accent3)!important;}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none;}
+.o1{width:650px;height:650px;background:rgba(124,58,237,.11);top:-15%;left:-12%;}
+.o2{width:550px;height:550px;background:rgba(255,77,109,.09);bottom:-5%;right:-8%;}
+.o3{width:320px;height:320px;background:rgba(6,214,160,.07);top:45%;left:38%;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.38rem 1rem;border-radius:100px;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:2rem;animation:fadeUp .7s ease both;}
+.bdot{width:7px;height:7px;border-radius:50%;background:var(--accent3);box-shadow:0 0 8px var(--accent3);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero-hi{font-size:1rem;color:var(--muted);margin-bottom:.6rem;animation:fadeUp .7s .08s ease both;}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(3.2rem,8.5vw,7rem);font-weight:800;letter-spacing:-3px;line-height:1;margin-bottom:1.5rem;animation:fadeUp .7s .16s ease both;}
+.n1{color:var(--accent1);}.n2{color:var(--accent2);}
+.hero-desc{max-width:580px;font-size:1.02rem;color:var(--muted);line-height:1.75;margin-bottom:2.5rem;animation:fadeUp .7s .24s ease both;}
+.hero-desc strong{color:var(--text);}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-bottom:3rem;animation:fadeUp .7s .32s ease both;}
+.chip{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.35rem .95rem;border-radius:100px;font-size:.77rem;color:var(--muted);font-family:'Space Mono',monospace;}
+.cdot{width:6px;height:6px;border-radius:50%;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s .4s ease both;}
+.btn-p{background:var(--grad);color:#fff;padding:.85rem 2rem;border-radius:100px;font-size:.92rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:transform .2s,box-shadow .2s;cursor:none;}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(255,77,109,.2);}
+.btn-s{background:transparent;color:var(--text);border:1px solid var(--border);padding:.85rem 2rem;border-radius:100px;font-size:.92rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:transform .2s,border-color .2s;cursor:none;}
+.btn-s:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border);animation:fadeUp .7s .5s ease both;}
+.stat{text-align:center;}
+.stat-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-l{font-size:.73rem;color:var(--muted);margin-top:.2rem;font-family:'Space Mono',monospace;}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fadeUp .7s .6s ease both;}
+.scroll-hint span{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+.sarrow{width:1px;height:38px;background:linear-gradient(to bottom,transparent,var(--muted));animation:sdown 1.5s ease-in-out infinite;}
+@keyframes sdown{0%,100%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+section{padding:6rem 2rem;position:relative;}
+.container{max-width:1100px;margin:0 auto;}
+.sec-label{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent1);letter-spacing:3px;text-transform:uppercase;margin-bottom:.9rem;display:flex;align-items:center;gap:.7rem;}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--accent1);}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:.8rem;}
+.sec-sub{color:var(--muted);font-size:.95rem;line-height:1.7;max-width:580px;margin-bottom:3rem;}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease;}
+.rv.vis{opacity:1;transform:none;}
+/* ABOUT */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-text p{color:var(--muted);line-height:1.8;margin-bottom:1.1rem;font-size:.92rem;}
+.about-text p strong{color:var(--text);}
+.skill-pills{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.pill{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.3rem .85rem;border-radius:100px;font-size:.73rem;color:var(--muted);font-family:'Space Mono',monospace;transition:border-color .2s,color .2s;}
+.pill:hover{border-color:var(--accent1);color:var(--text);}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;position:relative;overflow:hidden;}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);}
+.rank-row{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--border);}
+.rank-row:last-child{border-bottom:none;}
+.rank-ico{font-size:1.4rem;width:36px;text-align:center;}
+.rank-info strong{display:block;font-size:.88rem;color:var(--text);}
+.rank-info span{font-size:.73rem;color:var(--muted);font-family:'Space Mono',monospace;}
+/* SERVICES */
+#services{background:var(--bg);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.7rem;transition:transform .2s,border-color .2s;}
+.svc-card:hover{transform:translateY(-4px);}
+.svc-card.red{border-color:rgba(255,77,109,.15);}.svc-card.red:hover{border-color:rgba(255,77,109,.4);}
+.svc-card.purple{border-color:rgba(124,58,237,.15);}.svc-card.purple:hover{border-color:rgba(124,58,237,.4);}
+.svc-card.green{border-color:rgba(6,214,160,.15);}.svc-card.green:hover{border-color:rgba(6,214,160,.4);}
+.svc-card.yellow{border-color:rgba(255,209,102,.15);}.svc-card.yellow:hover{border-color:rgba(255,209,102,.4);}
+.svc-ico{font-size:1.7rem;margin-bottom:1rem;}
+.svc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.98rem;margin-bottom:.55rem;}
+.svc-desc{color:var(--muted);font-size:.82rem;line-height:1.6;margin-bottom:1rem;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.stag{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.22rem .6rem;border-radius:100px;font-size:.68rem;color:var(--muted);font-family:'Space Mono',monospace;}
+/* EXPERTISE */
+#expertise{background:var(--bg2);}
+.expertise-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:transform .2s,border-color .2s;}
+.exp-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.14);}
+.exp-cat{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--accent2);letter-spacing:2px;margin-bottom:.8rem;text-transform:uppercase;}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.45rem;}
+.etag{background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.15);color:#a78bfa;padding:.25rem .65rem;border-radius:100px;font-size:.7rem;font-family:'Space Mono',monospace;}
+.etag.red{background:rgba(255,77,109,.08);border-color:rgba(255,77,109,.15);color:#ff8096;}
+.etag.green{background:rgba(6,214,160,.08);border-color:rgba(6,214,160,.15);color:#06d6a0;}
+.etag.yellow{background:rgba(255,209,102,.08);border-color:rgba(255,209,102,.15);color:#ffd166;}
+/* PROJECTS */
+#projects{background:var(--bg);}
+.projects-list{display:grid;gap:1.2rem;}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;transition:transform .2s,border-color .2s;position:relative;overflow:hidden;}
+.proj-card:hover{transform:translateX(5px);border-color:rgba(255,255,255,.13);}
+.proj-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);opacity:0;transition:opacity .2s;}
+.proj-card:hover::before{opacity:1;}
+.proj-date{font-family:'Space Mono',monospace;font-size:.69rem;color:var(--muted);margin-bottom:.55rem;}
+.proj-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.55rem;}
+.proj-desc{color:var(--muted);font-size:.85rem;line-height:1.65;margin-bottom:.9rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.ptag{padding:.22rem .6rem;border-radius:100px;font-size:.68rem;font-family:'Space Mono',monospace;border:1px solid;}
+.ptag.r{background:rgba(255,77,109,.1);border-color:rgba(255,77,109,.2);color:#ff8096;}
+.ptag.p{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.2);color:#a78bfa;}
+.ptag.g{background:rgba(6,214,160,.1);border-color:rgba(6,214,160,.2);color:#06d6a0;}
+.ptag.y{background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.2);color:#ffd166;}
+.proj-link{color:var(--muted);text-decoration:none;font-size:.77rem;font-family:'Space Mono',monospace;display:flex;align-items:center;gap:.3rem;padding:.4rem .9rem;border:1px solid var(--border);border-radius:8px;white-space:nowrap;transition:border-color .2s,color .2s;cursor:none;}
+.proj-link:hover{border-color:var(--accent1);color:var(--text);}
+/* EXPERIENCE */
+#experience{background:var(--bg2);}
+.timeline{position:relative;padding-left:1.5rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border);}
+.tl-item{position:relative;padding:0 0 3rem 2.5rem;}
+.tl-item::before{content:'';position:absolute;left:-1.3rem;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent1);box-shadow:0 0 10px var(--accent1);}
+.tl-date{font-family:'Space Mono',monospace;font-size:.69rem;color:var(--accent1);margin-bottom:.5rem;}
+.tl-role{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.2rem;}
+.tl-company{color:var(--muted);font-size:.85rem;margin-bottom:.9rem;}
+.tl-list{list-style:none;}
+.tl-list li{color:var(--muted);font-size:.85rem;line-height:1.65;padding:.28rem 0;display:flex;gap:.7rem;}
+.tl-list li::before{content:'→';color:var(--accent1);flex-shrink:0;}
+/* CERTS */
+#certs{background:var(--bg);}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;gap:1.1rem;align-items:flex-start;transition:transform .2s,border-color .2s;}
+.cert-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.14);}
+.cert-ico{width:42px;height:42px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.cert-name{font-weight:600;font-size:.88rem;margin-bottom:.25rem;line-height:1.4;}
+.cert-when{font-family:'Space Mono',monospace;font-size:.69rem;color:var(--muted);}
+/* COMMUNITY */
+#community{background:var(--bg2);}
+.community-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;}
+.comm-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;transition:transform .2s,border-color .2s;}
+.comm-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.14);}
+.comm-icon{font-size:1.8rem;margin-bottom:1rem;}
+.comm-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.6rem;}
+.comm-desc{color:var(--muted);font-size:.85rem;line-height:1.65;}
+/* TICKER */
+.ticker-section{padding:2.2rem 0;background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;}
+.ticker-track{display:flex;gap:3rem;white-space:nowrap;animation:ticker 22s linear infinite;}
+.ticker-item{font-family:'Space Mono',monospace;font-size:.76rem;color:var(--muted);display:inline-flex;align-items:center;gap:.7rem;}
+.ticker-item em{color:var(--accent1);font-style:normal;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+/* CONTACT */
+#contact{background:var(--bg);text-align:center;}
+.contact-wrap{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:3.5rem;position:relative;overflow:hidden;}
+.contact-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(124,58,237,.09) 0%,transparent 65%);pointer-events:none;}
+.contact-email{font-family:'Space Mono',monospace;font-size:.88rem;color:var(--muted);margin:1.5rem 0;display:block;}
+.c-links{display:flex;gap:.9rem;justify-content:center;margin-top:2rem;flex-wrap:wrap;}
+.c-link{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.55rem 1.3rem;border-radius:100px;color:var(--muted);text-decoration:none;font-size:.78rem;font-family:'Space Mono',monospace;display:flex;align-items:center;gap:.4rem;transition:border-color .2s,color .2s,transform .2s;cursor:none;}
+.c-link:hover{border-color:var(--accent1);color:var(--text);transform:translateY(-2px);}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.footer-copy{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted);}
+/* TERMINAL */
+#terminal{position:fixed;bottom:1.5rem;right:1.5rem;width:500px;background:#0a0a14;border:1px solid rgba(6,214,160,.3);border-radius:14px;overflow:hidden;z-index:800;box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(6,214,160,.08);transform:translateY(calc(100% + 2.5rem));transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;pointer-events:none;}
+#terminal.open{transform:translateY(0);opacity:1;pointer-events:all;}
+.term-bar{background:#0f0f1c;padding:.65rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);cursor:default;}
+.term-dots{display:flex;gap:.4rem;}
+.td-r{width:11px;height:11px;border-radius:50%;background:#ff5f57;cursor:none;}
+.td-y{width:11px;height:11px;border-radius:50%;background:#febc2e;}
+.td-g{width:11px;height:11px;border-radius:50%;background:#28c840;}
+.term-title{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);}
+.term-body{padding:.9rem 1.1rem;font-family:'Space Mono',monospace;font-size:.77rem;overflow-y:auto;height:260px;color:var(--accent3);line-height:1.6;}
+.term-body::-webkit-scrollbar{width:4px;}.term-body::-webkit-scrollbar-thumb{background:rgba(6,214,160,.2);border-radius:4px;}
+.tl{margin-bottom:.2rem;}
+.tp{color:#a78bfa;}.tc{color:var(--text);}.to{color:var(--muted);}.te{color:var(--accent1);}.tok{color:var(--accent3);}.tw{color:var(--accent4);}
+.term-input-row{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.1rem;border-top:1px solid rgba(255,255,255,.05);background:#080810;}
+.tp2{color:#a78bfa;font-family:'Space Mono',monospace;font-size:.77rem;white-space:nowrap;}
+#termIn{background:transparent;border:none;outline:none;color:var(--text);font-family:'Space Mono',monospace;font-size:.77rem;flex:1;caret-color:var(--accent3);}
+.tcur{display:inline-block;width:7px;height:13px;background:var(--accent3);animation:blink 1s infinite;vertical-align:middle;margin-left:1px;}
+#open-term{position:fixed;bottom:1.5rem;right:1.5rem;z-index:799;background:#0a0a14;border:1px solid rgba(6,214,160,.3);color:var(--accent3);padding:.55rem 1.1rem;border-radius:10px;font-family:'Space Mono',monospace;font-size:.75rem;cursor:none;display:flex;align-items:center;gap:.5rem;transition:border-color .2s,box-shadow .2s;}
+#open-term:hover{border-color:var(--accent3);box-shadow:0 0 18px rgba(6,214,160,.18);}
+#open-term.hidden{display:none;}
+@media(max-width:768px){nav{padding:1rem 1.2rem;}.nav-links{display:none;}.about-grid{grid-template-columns:1fr;}.hero-stats{gap:1.5rem;}.proj-card{grid-template-columns:1fr;}.contact-wrap{padding:2rem;}footer{flex-direction:column;text-align:center;}#terminal{width:calc(100vw - 1.5rem);right:.75rem;bottom:.75rem;}#open-term{right:.75rem;bottom:.75rem;}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SV.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Creds</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#" id="navTerm" class="nav-term">⌨ Terminal</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hero-badge"><span class="bdot"></span>Open to Opportunities</div>
+  <p class="hero-hi">Hi, I'm</p>
+  <h1 class="hero-name"><span class="n1">Sivamani</span> <span class="n2">Vinukonda</span></h1>
+  <p class="hero-desc">I specialize in <strong>penetration testing &amp; SOC analysis</strong>. I break systems as a red teamer, detect threats as a blue teamer — giving me a <strong>full-spectrum view of cybersecurity</strong>.</p>
+  <div class="hero-chips">
+    <div class="chip"><span class="cdot" style="background:#ff4d6d"></span>Penetration Tester</div>
+    <div class="chip"><span class="cdot" style="background:#7c3aed"></span>SOC Analyst</div>
+    <div class="chip"><span class="cdot" style="background:#06d6a0"></span>Cloud Security</div>
+    <div class="chip"><span class="cdot" style="background:#ffd166"></span>CTF Player</div>
+    <div class="chip"><span class="cdot" style="background:#ff4d6d"></span>HTB #973 Global</div>
+  </div>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-p">View Projects →</a>
+    <a href="#contact" class="btn-s">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">#973</div><div class="stat-l">HTB Global</div></div>
+    <div class="stat"><div class="stat-n">Top 5%</div><div class="stat-l">TryHackMe</div></div>
+    <div class="stat"><div class="stat-n">25+</div><div class="stat-l">Machines Pwned</div></div>
+    <div class="stat"><div class="stat-n">3×</div><div class="stat-l">CompTIA Certs</div></div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="sarrow"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text rv">
+        <div class="sec-label">About Me</div>
+        <h2 class="sec-title">Defence of a Red Teamer.<br>Offense of a Blue Teamer.</h2>
+        <p>I'm a cybersecurity undergraduate at <strong>Lovely Professional University</strong> with hands-on experience in both offensive and defensive security — breaking things teaches me how to protect them.</p>
+        <p>My work spans <strong>web application pentesting, Active Directory attacks, network pivoting, SIEM-based threat detection, and AWS cloud security</strong>. Everything is documented and pushed to GitHub.</p>
+        <p>Currently building <strong>PhishGuard</strong> — an NLP-powered phishing detection engine — while ranking in the global top 1% on HackTheBox &amp; TryHackMe.</p>
+        <div class="skill-pills">
+          <span class="pill">Nmap</span><span class="pill">Burp Suite</span><span class="pill">Metasploit</span><span class="pill">Splunk</span><span class="pill">Wireshark</span><span class="pill">Hydra</span><span class="pill">Ligolo-Ng</span><span class="pill">CrackMapExec</span><span class="pill">Nessus</span><span class="pill">Python</span><span class="pill">Bash</span><span class="pill">Terraform</span><span class="pill">AWS</span>
+        </div>
+      </div>
+      <div class="about-card rv">
+        <div class="rank-row"><div class="rank-ico">🏆</div><div class="rank-info"><strong>HackTheBox — Global #973</strong><span>25+ Machines Solved</span></div></div>
+        <div class="rank-row"><div class="rank-ico">🎯</div><div class="rank-info"><strong>TryHackMe — Top 5%</strong><span>Globally Ranked</span></div></div>
+        <div class="rank-row"><div class="rank-ico">🚩</div><div class="rank-info"><strong>Flag Hunter 2.0 — 38th Place</strong><span>CTF Competition</span></div></div>
+        <div class="rank-row"><div class="rank-ico">⚔️</div><div class="rank-info"><strong>Encrypted Warfare CTF — 12th</strong><span>Top Placement</span></div></div>
+        <div class="rank-row"><div class="rank-ico">🎓</div><div class="rank-info"><strong>B.Tech CSE — LPU</strong><span>2022–Present · Punjab, India</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="sec-label rv">What I Do</div>
+    <h2 class="sec-title rv">Security Services</h2>
+    <p class="sec-sub rv">Offensive testing, defensive monitoring, and cloud security — covering the full attack lifecycle.</p>
+    <div class="services-grid">
+      <div class="svc-card red rv"><div class="svc-ico">🔴</div><div class="svc-name">Penetration Testing</div><div class="svc-desc">Web app, network, and Active Directory pentesting. Full attack chain — enumeration, exploitation, post-exploitation, and reporting.</div><div class="svc-tags"><span class="stag">Web AppSec</span><span class="stag">OWASP Top 10</span><span class="stag">AD Attacks</span><span class="stag">PrivEsc</span></div></div>
+      <div class="svc-card purple rv"><div class="svc-ico">🔵</div><div class="svc-name">SOC Analysis & SIEM</div><div class="svc-desc">Log ingestion, threat hunting, and incident investigation using Splunk. Identify attack patterns, extract IOCs, reconstruct timelines.</div><div class="svc-tags"><span class="stag">Splunk</span><span class="stag">SPL</span><span class="stag">Threat Hunting</span><span class="stag">IR</span></div></div>
+      <div class="svc-card green rv"><div class="svc-ico">☁️</div><div class="svc-name">Cloud Security (AWS)</div><div class="svc-desc">AWS infrastructure security, IAM misconfiguration review, CloudWatch monitoring, and security assessments using Terraform.</div><div class="svc-tags"><span class="stag">AWS</span><span class="stag">IAM</span><span class="stag">CloudWatch</span><span class="stag">Terraform</span></div></div>
+      <div class="svc-card yellow rv"><div class="svc-ico">🕸️</div><div class="svc-name">Network Security</div><div class="svc-desc">Network pivoting, port forwarding, and tunneling. Multi-layer internal network compromise using Ligolo-Ng in segmented lab environments.</div><div class="svc-tags"><span class="stag">Ligolo-Ng</span><span class="stag">Pivoting</span><span class="stag">Wireshark</span><span class="stag">Nmap</span></div></div>
+      <div class="svc-card red rv"><div class="svc-ico">🧠</div><div class="svc-name">AI-Driven Detection</div><div class="svc-desc">Building ML/NLP-powered tools for phishing detection, threat classification, and automated security workflows.</div><div class="svc-tags"><span class="stag">NLP</span><span class="stag">Python</span><span class="stag">PhishGuard</span><span class="stag">ML</span></div></div>
+      <div class="svc-card purple rv"><div class="svc-ico">📋</div><div class="svc-name">Vulnerability Assessment</div><div class="svc-desc">Identifying, documenting, and reporting vulnerabilities with proof-of-concept exploits and actionable mitigation strategies.</div><div class="svc-tags"><span class="stag">OWASP ZAP</span><span class="stag">Nessus</span><span class="stag">CVE</span><span class="stag">PoC</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <div class="sec-label rv">Technical Arsenal</div>
+    <h2 class="sec-title rv">Skills & Expertise</h2>
+    <div class="expertise-grid">
+      <div class="exp-card rv"><div class="exp-cat">Offensive Security</div><div class="exp-tags"><span class="etag red">Web App Pentesting</span><span class="etag red">OWASP Top 10</span><span class="etag red">Active Directory</span><span class="etag red">Privilege Escalation</span><span class="etag red">Lateral Movement</span><span class="etag red">Network Pivoting</span><span class="etag red">Brute Force</span><span class="etag red">Reverse Shell</span></div></div>
+      <div class="exp-card rv"><div class="exp-cat">Defensive / Blue Team</div><div class="exp-tags"><span class="etag">Splunk SIEM</span><span class="etag">Log Analysis</span><span class="etag">Threat Hunting</span><span class="etag">Incident Response</span><span class="etag">IOC Detection</span><span class="etag">Phishing Detection</span><span class="etag">SPL Queries</span><span class="etag">Alert Triage</span></div></div>
+      <div class="exp-card rv"><div class="exp-cat">Cloud & Infrastructure</div><div class="exp-tags"><span class="etag green">AWS EC2</span><span class="etag green">IAM</span><span class="etag green">VPC</span><span class="etag green">CloudWatch</span><span class="etag green">Terraform</span><span class="etag green">Misconfiguration Review</span><span class="etag green">IaC Security</span></div></div>
+      <div class="exp-card rv"><div class="exp-cat">Tools & Languages</div><div class="exp-tags"><span class="etag yellow">Nmap</span><span class="etag yellow">Burp Suite</span><span class="etag yellow">Metasploit</span><span class="etag yellow">Wireshark</span><span class="etag yellow">Hydra</span><span class="etag yellow">NetExec</span><span class="etag yellow">Ligolo-Ng</span><span class="etag yellow">Python</span><span class="etag yellow">Bash</span><span class="etag yellow">SQL</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-label rv">Open Source</div>
+    <h2 class="sec-title rv">Projects & Labs</h2>
+    <p class="sec-sub rv">Hands-on security labs, tools, and research — all documented and open on GitHub.</p>
+    <div class="projects-list">
+      <div class="proj-card rv"><div><div class="proj-date">Apr 2026</div><div class="proj-title">PhishGuard — Real-Time Phishing Detection System</div><div class="proj-desc">NLP-powered phishing detection that analyzes email content, URLs, and headers in real-time. ML-based classification and threat intelligence integration for automated phishing scoring.</div><div class="proj-tags"><span class="ptag g">NLP / ML</span><span class="ptag p">Python</span><span class="ptag g">Threat Intel</span><span class="ptag g">SOC Tool</span></div></div><a href="https://github.com/Vinukondashiva/PhishGuard" target="_blank" class="proj-link">GitHub ↗</a></div>
+      <div class="proj-card rv"><div><div class="proj-date">Mar 2026</div><div class="proj-title">SSH Penetration Testing & Hardening Lab</div><div class="proj-desc">Full SSH attack chain — enumeration, brute-force, remote access, passphrase cracking via ssh2john, SCP exfiltration, SSH key injection for persistence, and lateral movement via port forwarding.</div><div class="proj-tags"><span class="ptag r">Pentesting</span><span class="ptag r">Hydra</span><span class="ptag r">Metasploit</span><span class="ptag r">ssh2john</span><span class="ptag p">Lateral Movement</span></div></div><a href="https://github.com/Vinukondashiva/SSH-Pentesting-and-Hardening-Lab" target="_blank" class="proj-link">GitHub ↗</a></div>
+      <div class="proj-card rv"><div><div class="proj-date">Feb 2026</div><div class="proj-title">Network Pivoting & Tunneling via Ligolo-Ng</div><div class="proj-desc">Multi-layer network pivoting in a segmented lab. Single and double pivoting to access isolated internal subnets. Internal enumeration using Nmap and CrackMapExec.</div><div class="proj-tags"><span class="ptag p">Ligolo-Ng</span><span class="ptag p">Pivoting</span><span class="ptag p">Nmap</span><span class="ptag p">CrackMapExec</span></div></div><a href="https://github.com/Vinukondashiva/NETWORK-SECURITY-PROJECT-REPORT" target="_blank" class="proj-link">GitHub ↗</a></div>
+      <div class="proj-card rv"><div><div class="proj-date">Jan 2026</div><div class="proj-title">Splunk Log Analysis & Incident Investigation</div><div class="proj-desc">End-to-end SIEM investigation. Identified multi-stage attack: SQL injection → brute force → reverse shell → lateral movement → 50MB data exfiltration. Full attacker infrastructure reconstruction.</div><div class="proj-tags"><span class="ptag g">Splunk SIEM</span><span class="ptag g">SPL</span><span class="ptag g">Incident Response</span><span class="ptag g">IOC Analysis</span></div></div><a href="https://github.com/Vinukondashiva/splunk-log-analysis" target="_blank" class="proj-link">GitHub ↗</a></div>
+      <div class="proj-card rv"><div><div class="proj-date">Jan 2026</div><div class="proj-title">Web Application Penetration Test & Vulnerability Assessment</div><div class="proj-desc">Full web app pentest — insecure file upload, authentication flaws, Remote Code Execution, and privilege escalation. Complete report with PoC and mitigations.</div><div class="proj-tags"><span class="ptag r">Web AppSec</span><span class="ptag r">OWASP Top 10</span><span class="ptag r">RCE</span><span class="ptag r">Burp Suite</span></div></div><a href="https://github.com/Vinukondashiva/Web-Application-Penetration-Test-Vulnerability-Assessment" target="_blank" class="proj-link">GitHub ↗</a></div>
+      <div class="proj-card rv"><div><div class="proj-date">Jun 2025</div><div class="proj-title">AWS Infrastructure Deployment & Security via Terraform</div><div class="proj-desc">Provisioned VPC, EC2, and IAM using Terraform. Analyzed IAM roles for privilege escalation risks and reviewed CloudWatch logs for unauthorized access patterns.</div><div class="proj-tags"><span class="ptag p">AWS</span><span class="ptag p">Terraform</span><span class="ptag p">IAM</span><span class="ptag p">CloudWatch</span></div></div><a href="https://github.com/Vinukondashiva/AWS-Terraform-infra" target="_blank" class="proj-link">GitHub ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-label rv">Career</div>
+    <h2 class="sec-title rv">Professional Journey</h2>
+    <div class="timeline">
+      <div class="tl-item rv">
+        <div class="tl-date">Jul 2025 – Aug 2025</div>
+        <div class="tl-role">Cybersecurity Intern</div>
+        <div class="tl-company">Redynox · Remote</div>
+        <ul class="tl-list">
+          <li>Monitored and analyzed network traffic using Wireshark to identify anomalies and suspicious patterns.</li>
+          <li>Configured firewall rules and implemented network security controls to prevent unauthorized access.</li>
+          <li>Performed vulnerability assessment on WebGoat using OWASP ZAP — identified SQL Injection, XSS, and CSRF vulnerabilities.</li>
+          <li>Documented vulnerabilities with proof-of-concept, risk analysis, and mitigation strategies.</li>
+          <li>Developed hands-on understanding of real-world attack patterns and defensive security practices.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="container">
+    <div class="sec-label rv">Credentials</div>
+    <h2 class="sec-title rv">Certifications & Achievements</h2>
+    <div class="certs-grid">
+      <div class="cert-card rv"><div class="cert-ico">🔐</div><div><div class="cert-name">CompTIA PenTest+</div><div class="cert-when">Jan 2026</div></div></div>
+      <div class="cert-card rv"><div class="cert-ico">🛡️</div><div><div class="cert-name">CompTIA Security+</div><div class="cert-when">May 2025</div></div></div>
+      <div class="cert-card rv"><div class="cert-ico">🌐</div><div><div class="cert-name">CompTIA Network+</div><div class="cert-when">Aug 2024</div></div></div>
+      <div class="cert-card rv"><div class="cert-ico">🔍</div><div><div class="cert-name">QuickHeal Certified Digital Forensic Investigator</div><div class="cert-when">Jan 2025</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="container">
+    <div class="sec-label rv">Giving Back</div>
+    <h2 class="sec-title rv">Community</h2>
+    <div class="community-grid">
+      <div class="comm-card rv"><div class="comm-icon">🚩</div><div class="comm-title">CTF Competitions</div><div class="comm-desc">Active CTF player — 38th in Flag Hunter 2.0 and 12th in Encrypted Warfare. Competing to sharpen real-world attack skills and stay current on the latest techniques.</div></div>
+      <div class="comm-card rv"><div class="comm-icon">📦</div><div class="comm-title">HackTheBox & TryHackMe</div><div class="comm-desc">Global rank #973 on HackTheBox with 25+ machines solved. Top 5% globally on TryHackMe. Consistently practicing and growing in the security community.</div></div>
+      <div class="comm-card rv"><div class="comm-icon">🐙</div><div class="comm-title">Open Source Research</div><div class="comm-desc">All labs and tools are documented publicly on GitHub — SSH pentesting, network pivoting, Splunk investigations, and PhishGuard. Making security knowledge accessible.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-section">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item"><em>★</em> HTB Global #973</span>
+    <span class="ticker-item"><em>★</em> Top 5% TryHackMe</span>
+    <span class="ticker-item"><em>★</em> CompTIA PenTest+</span>
+    <span class="ticker-item"><em>★</em> CompTIA Security+</span>
+    <span class="ticker-item"><em>★</em> CompTIA Network+</span>
+    <span class="ticker-item"><em>★</em> 25+ Machines Pwned</span>
+    <span class="ticker-item"><em>★</em> Flag Hunter CTF — 38th</span>
+    <span class="ticker-item"><em>★</em> Encrypted Warfare — 12th</span>
+    <span class="ticker-item"><em>★</em> AWS · Splunk · Metasploit</span>
+    <span class="ticker-item"><em>★</em> Ligolo-Ng · Hydra · Burp Suite</span>
+    <span class="ticker-item"><em>★</em> HTB Global #973</span>
+    <span class="ticker-item"><em>★</em> Top 5% TryHackMe</span>
+    <span class="ticker-item"><em>★</em> CompTIA PenTest+</span>
+    <span class="ticker-item"><em>★</em> CompTIA Security+</span>
+    <span class="ticker-item"><em>★</em> CompTIA Network+</span>
+    <span class="ticker-item"><em>★</em> 25+ Machines Pwned</span>
+    <span class="ticker-item"><em>★</em> Flag Hunter CTF — 38th</span>
+    <span class="ticker-item"><em>★</em> Encrypted Warfare — 12th</span>
+    <span class="ticker-item"><em>★</em> AWS · Splunk · Metasploit</span>
+    <span class="ticker-item"><em>★</em> Ligolo-Ng · Hydra · Burp Suite</span>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap rv">
+      <div class="sec-label" style="justify-content:center">Contact</div>
+      <h2 class="sec-title">Let's Connect.</h2>
+      <p style="color:var(--muted);margin-top:1rem;line-height:1.7;font-size:.95rem;">Open to roles in penetration testing, SOC analysis, or cloud security. Ready for internships, full-time positions, and CTF collaborations.</p>
+      <span class="contact-email">sivamanivinukonda@gmail.com</span>
+      <a href="mailto:sivamanivinukonda@gmail.com" class="btn-p" style="display:inline-flex;margin:0 auto;">Send a Message →</a>
+      <div class="c-links">
+        <a href="https://linkedin.com/in/sivamanivinukonda" target="_blank" class="c-link">💼 LinkedIn</a>
+        <a href="https://github.com/Vinukondashiva" target="_blank" class="c-link">🐙 GitHub</a>
+        <a href="https://hackthebox.com/users/1721309" target="_blank" class="c-link">📦 HackTheBox</a>
+        <a href="tel:+917013341668" class="c-link">📞 +91 70133 41668</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">SV.</div>
+  <div class="footer-copy">© 2026 Sivamani Vinukonda · Cybersecurity Specialist</div>
+  <div class="footer-copy" style="opacity:.35">sivamani@kali ~ %</div>
+</footer>
+
+<!-- TERMINAL TOGGLE BTN -->
+<button id="open-term" onclick="openTerm()">⌨&nbsp; sivamani@kali ~&nbsp;<span class="tcur"></span></button>
+
+<!-- TERMINAL -->
+<div id="terminal">
+  <div class="term-bar">
+    <div class="term-dots"><span class="td-r" onclick="closeTerm()" title="close"></span><span class="td-y"></span><span class="td-g"></span></div>
+    <div class="term-title">sivamani@kali — bash — 80×24</div>
+    <div style="width:52px"></div>
+  </div>
+  <div class="term-body" id="termBody">
+    <div class="tl"><span class="tok">┌──(sivamani㉿kali)-[~]</span></div>
+    <div class="tl"><span class="tp">└─$ </span><span class="tc">whoami</span></div>
+    <div class="tl to">Sivamani Vinukonda — Cybersecurity Specialist</div>
+    <div class="tl" style="margin-top:.4rem"><span class="tok">┌──(sivamani㉿kali)-[~]</span></div>
+    <div class="tl"><span class="tp">└─$ </span><span class="tc">cat skills.txt</span></div>
+    <div class="tl to">[+] Penetration Testing — Web, Network, Active Directory</div>
+    <div class="tl to">[+] SOC Analysis — Splunk SIEM, Log Analysis, IR</div>
+    <div class="tl to">[+] Cloud Security — AWS, Terraform, IAM</div>
+    <div class="tl to">[+] Tools — Nmap, Burp Suite, Metasploit, Hydra, Ligolo-Ng</div>
+    <div class="tl" style="margin-top:.4rem"><span class="tok">┌──(sivamani㉿kali)-[~]</span></div>
+    <div class="tl"><span class="tp">└─$ </span><span class="tcur" id="blinkCur"></span></div>
+  </div>
+  <div class="term-input-row">
+    <span class="tp2">└─$&nbsp;</span>
+    <input id="termIn" type="text" placeholder="type a command… try 'help'" autocomplete="off" spellcheck="false">
+  </div>
+</div>
+
+<script>
+// ── CURSOR ──
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+document.querySelectorAll('a,button,input').forEach(el=>{el.addEventListener('mouseenter',()=>cur.style.transform='translate(-50%,-50%) scale(2.2)');el.addEventListener('mouseleave',()=>cur.style.transform='translate(-50%,-50%) scale(1)');});
+
+// ── REVEAL ──
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%5)*.1+'s';obs.observe(el);});
+
+// ── TERMINAL ──
+const term=document.getElementById('terminal');
+const openBtn=document.getElementById('open-term');
+const termBody=document.getElementById('termBody');
+const termIn=document.getElementById('termIn');
+
+function openTerm(){term.classList.add('open');openBtn.classList.add('hidden');setTimeout(()=>termIn.focus(),400);}
+function closeTerm(){term.classList.remove('open');openBtn.classList.remove('hidden');}
+document.getElementById('navTerm').addEventListener('click',e=>{e.preventDefault();term.classList.contains('open')?closeTerm():openTerm();});
+
+const CMDS={
+help:`<span class="tok">Available commands:</span>
+<span class="to">  whoami       — About me</span>
+<span class="to">  skills       — Technical skills</span>
+<span class="to">  projects     — All projects</span>
+<span class="to">  certs        — Certifications</span>
+<span class="to">  htb          — HackTheBox & CTF stats</span>
+<span class="to">  contact      — Contact details</span>
+<span class="to">  social       — All social links</span>
+<span class="to">  nmap         — Run a fun scan 😈</span>
+<span class="to">  cat flag.txt — Find the flag 🚩</span>
+<span class="to">  clear        — Clear terminal</span>`,
+whoami:`<span class="to">Name    : Sivamani Vinukonda</span>
+<span class="to">Role    : Pentester + SOC Analyst</span>
+<span class="to">College : Lovely Professional University, Punjab</span>
+<span class="to">Degree  : B.Tech CSE (2022–Present)</span>
+<span class="to">Email   : sivamanivinukonda@gmail.com</span>
+<span class="to">Phone   : +91 7013341668</span>`,
+skills:`<span class="tw">Offensive : </span><span class="to">Nmap, Burp Suite, Metasploit, Hydra, Ligolo-Ng, NetExec, CrackMapExec</span>
+<span class="tw">Defensive : </span><span class="to">Splunk, Wireshark, Nessus, OWASP ZAP, IOC Analysis</span>
+<span class="tw">Cloud     : </span><span class="to">AWS (EC2, IAM, VPC, CloudWatch), Terraform</span>
+<span class="tw">Code      : </span><span class="to">Python, Bash, SQL</span>`,
+projects:`<span class="tok">[1] Apr 2026</span><span class="to"> PhishGuard — NLP phishing detection</span>
+<span class="tok">[2] Mar 2026</span><span class="to"> SSH Pentesting & Hardening Lab</span>
+<span class="tok">[3] Feb 2026</span><span class="to"> Network Pivoting via Ligolo-Ng</span>
+<span class="tok">[4] Jan 2026</span><span class="to"> Splunk Log Analysis & IR</span>
+<span class="tok">[5] Jan 2026</span><span class="to"> Web App Penetration Test</span>
+<span class="tok">[6] Jun 2025</span><span class="to"> AWS + Terraform Infrastructure Security</span>
+<span class="to">→ github.com/Vinukondashiva</span>`,
+certs:`<span class="tok">[+]</span><span class="to"> CompTIA PenTest+   — Jan 2026</span>
+<span class="tok">[+]</span><span class="to"> CompTIA Security+  — May 2025</span>
+<span class="tok">[+]</span><span class="to"> CompTIA Network+   — Aug 2024</span>
+<span class="tok">[+]</span><span class="to"> QuickHeal CDFI     — Jan 2025</span>`,
+htb:`<span class="tok">HackTheBox :</span><span class="to"> Global Rank #973 · 25+ machines solved</span>
+<span class="tok">TryHackMe  :</span><span class="to"> Top 5% globally</span>
+<span class="tok">CTF        :</span><span class="to"> Flag Hunter 2.0 — 38th place</span>
+<span class="tok">CTF        :</span><span class="to"> Encrypted Warfare — 12th place</span>`,
+contact:`<span class="to">Email    : sivamanivinukonda@gmail.com</span>
+<span class="to">Phone    : +91 7013341668</span>
+<span class="to">LinkedIn : linkedin.com/in/sivamanivinukonda</span>`,
+social:`<span class="to">GitHub    : github.com/Vinukondashiva</span>
+<span class="to">LinkedIn  : linkedin.com/in/sivamanivinukonda</span>
+<span class="to">HackTheBox: hackthebox.com/users/1721309</span>`,
+nmap:`<span class="tw">Starting Nmap 7.95 ( https://nmap.org )</span>
+<span class="tw">Nmap scan report for portfolio.sivamani.dev</span>
+<span class="to">Host is up (0.0042s latency).</span>
+<span class="to">PORT     STATE  SERVICE     VERSION</span>
+<span class="tok">80/tcp   open   http        Portfolio v1.0</span>
+<span class="tok">443/tcp  open   https       TLS 1.3 (secured)</span>
+<span class="tok">1337/tcp open   elite       CTF-mode ACTIVE</span>
+<span class="te">4444/tcp open   nc-reverse  just kidding 😂</span>
+<span class="to">Nmap done: 1 IP address (1 host up) scanned in 0.73s</span>`,
+'cat flag.txt':`<span class="tok">FLAG{S1v4m4n1_1s_4_cy83r_w1z4rd_2026_🚩}</span>
+<span class="to">Congrats — you found the easter egg! 🎉</span>`,
+};
+
+function addLine(html){const d=document.createElement('div');d.className='tl';d.innerHTML=html;termBody.appendChild(d);termBody.scrollTop=termBody.scrollHeight;}
+
+termIn.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const raw=termIn.value.trim();termIn.value='';
+  if(!raw)return;
+  addLine(`<span class="tok">┌──(sivamani㉿kali)-[~]</span>`);
+  addLine(`<span class="tp">└─$ </span><span class="tc">${raw}</span>`);
+  const k=raw.toLowerCase();
+  if(k==='clear'){termBody.innerHTML='';return;}
+  const fn=CMDS[k]||CMDS[raw];
+  if(fn){fn.split('\n').forEach(l=>addLine(l));}
+  else{addLine(`<span class="te">bash: ${raw}: command not found</span>`);addLine(`<span class="to">Type 'help' to see available commands.</span>`);}
+  termBody.scrollTop=termBody.scrollHeight;
+});
+</script>
+</body>
+</html>
